@@ -3,10 +3,12 @@ function New-Bash {
     param(
         [scriptblock] $Code,
         [string] $Binary = "/bin/bash",
-        [string] $Parameters = "-eux"
+        [string] $Parameters = "-eux",
+        [switch] $NoShebang
     )
+    $InternalHeader = if(!$NoShebang) { "#!${Binary} ${Parameters}" } else { "" }
     @"
-#!${Binary} ${Parameters}
+$InternalHeader
 $($(Invoke-Command $Code) -join [System.Environment]::NewLine)
 "@
 }
