@@ -6,7 +6,7 @@ function New-Bash {
         [string] $Parameters = "-eux",
         [switch] $NoShebang
     )
-    $InternalHeader = if(!$NoShebang) { "#!${Binary} ${Parameters}" } else { "" }
+    $InternalHeader = if (!$NoShebang) { "#!${Binary} ${Parameters}" } else { "" }
     @"
 $InternalHeader
 $($(Invoke-Command $Code) -join [System.Environment]::NewLine)
